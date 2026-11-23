@@ -74,7 +74,7 @@ verify::count_md() {
 }
 
 verify::counts() {
-    local base_a=4 base_c=8 base_s=19 base_p=3
+    local base_a=4 base_c=8 base_s=19 base_p=4
     local expa="$base_a" expc="$base_c" exps="$base_s" expp="$base_p"
     if [ "${BO_WSHOBSON_DONE:-0}" = 1 ]; then
         expa=$((expa+17)); expc=$((expc+12)); exps=$((exps+36))

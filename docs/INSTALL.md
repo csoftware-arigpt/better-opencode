@@ -27,7 +27,8 @@ lib/verify.sh                       phase 6: verification
 config/agents/                      web-researcher.md, architect.md, critic.md, verifier.md
 config/commands/                    arch, commit, fix, intro, note, recall, research, review (.md)
 config/skills/                      19 skill directories
-config/plugins/                     session-notify.ts, garble-guard.ts, memory-rag.ts
+config/plugins/                     session-notify.ts, garble-guard.ts, memory-rag.ts, go-limits/
+config/cli.json.template            TUI plugin registration (go-limits)
 config/opencode.json.template       no secrets; mcp.servers empty by default (filled by integrations)
 config/AGENTS.md                    optional global rules file (Context7-first rule inside)
 bin/websearch                       curl search pipeline (Brave + DDG)

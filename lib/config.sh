@@ -126,6 +126,20 @@ config::install() {
             || bo_warn "opencode.json could not be installed"
     fi
 
+    # ---- cli.json from template (TUI-only plugin registration) ------------
+    # Same policy as opencode.json: a live file is never silently replaced.
+    if [ -e "$CONFIG_DIR/cli.json" ]; then
+        if [ "${FLAG_FORCE:-0}" = 1 ]; then
+            bo_action "overwriting (force): $CONFIG_DIR/cli.json from template"
+            config::_put_file "$BO_ROOT/config/cli.json.template" "$CONFIG_DIR/cli.json"
+        else
+            bo_action "exists, NOT copying template over $CONFIG_DIR/cli.json (--force to overwrite)"
+        fi
+    else
+        config::_put_file "$BO_ROOT/config/cli.json.template" "$CONFIG_DIR/cli.json" \
+            || bo_warn "cli.json could not be installed"
+    fi
+
     # ---- global AGENTS.md (optional rules with the Context7 rule) ----------
     config::_put_file "$BO_ROOT/config/AGENTS.md" "$CONFIG_DIR/AGENTS.md" || true
 
@@ -150,6 +164,9 @@ config::install() {
     done
 
     # ---- plugins (hardware hook for session-notify) ------------------------
+    # go-limits is a local plugin PACKAGE (server + TUI + prebuilt GUI bundle).
+    config::_put_dir "$BO_ROOT/config/plugins/go-limits" "$CONFIG_DIR/plugins/go-limits" || true
+
     config::_put_file "$BO_ROOT/config/plugins/garble-guard.ts" "$CONFIG_DIR/plugins/garble-guard.ts" || true
     config::_put_file "$BO_ROOT/config/plugins/memory-rag.ts"    "$CONFIG_DIR/plugins/memory-rag.ts"    || true
     if config::gui_capable; then

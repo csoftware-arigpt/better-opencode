@@ -8,6 +8,7 @@ What is inside:
 - **Curated commands** — `/research`, `/arch`, `/review`, `/commit`, `/fix`, `/intro`, `/note`, `/recall`.
 - **19 curated skills** — writing, Python/Go/Rust/TS craft, Karpathy principles, nixos-env, memrag protocol, precise-work discipline, research-first web protocol, and more.
 - **Guard plugins** — `session-notify` (GNOME notify-send), `garble-guard` (LLM-degeneration detector), `memory-rag` (glue to the Rust binary).
+- **Usage-limits plugin** — `go-limits` shows the OpenCode Go allowance in the TUI footer and in Desktop GUI (bottom HTML bar + side panel). Reads the Go key that OpenCode already stores via `/connect`; no credentials are shipped in this repo.
 - **Web search pipeline** — curl-based `bin/websearch` -> Brave + DuckDuckGo, plus `page-extract` and `page_md.py`.
 - **Memory engine** — `vendor/opencode-memory-rag` (Rust), compiled by the installer with `cargo build --release`.
 
@@ -46,8 +47,9 @@ lib/verify.sh                       phase 6: verification
 config/agents/                      web-researcher.md, architect.md, critic.md, verifier.md
 config/commands/                    arch, commit, fix, intro, note, recall, research, review (.md)
 config/skills/                      19 skill directories
-config/plugins/                     session-notify.ts, garble-guard.ts, memory-rag.ts
+config/plugins/                     session-notify.ts, garble-guard.ts, memory-rag.ts, go-limits/
 config/opencode.json.template       no secrets; mcp.servers empty by default (filled by integrations)
+config/cli.json.template            TUI-only plugin registration (go-limits)
 config/AGENTS.md                    optional global rules file (Context7-first rule inside)
 bin/websearch                       curl search pipeline (Brave + DDG)
 bin/page-extract, bin/page_md.py    page extraction helpers
