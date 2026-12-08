@@ -13,8 +13,10 @@ const CANDIDATES = [join(HOME, ".local/bin/memrag"), join(HOME, ".local/bin/memr
 let cachedBin: string | null | undefined;
 function resolveBin(): string | null {
   if (cachedBin !== undefined) return cachedBin;
-  cachedBin = CANDIDATES.find((p) => existsSync(p)) ?? null;
-  return cachedBin;
+  const found = CANDIDATES.find((p) => existsSync(p)) ?? null;
+  // null не кэшируем: бин мог появиться после старта сессии (перекомпилирован)
+  if (found) cachedBin = found;
+  return found;
 }
 
 /** Спавн memrag с cwd=проект; stdout строкой, код!=0 → Error с хвостом stderr. */
